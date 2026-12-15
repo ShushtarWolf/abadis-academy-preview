@@ -1,0 +1,9 @@
+
+.pv-banner { background: #243638; color: #fff; padding: 8px 0 8px; font-size: .88rem; line-height: 1.6; position: relative; z-index: 30; }
+.pv-top { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 0 14px 6px; }
+.pv-top strong { color: #ffd37a; font-size: .95rem; }
+.pv-top span { color: #cfe0dd; font-size: .8rem; }
+.pv-roles { display: flex; gap: 6px; padding: 0 14px 2px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.pv-roles button { flex: 0 0 auto; font: inherit; font-size: .82rem; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid #6c8a86; background: transparent; color: #fff; cursor: pointer; -webkit-appearance: none; appearance: none; white-space: nowrap; }
+.pv-roles button[aria-pressed="true"] { background: #E9F4F1; color: #0F625E; border-color: #E9F4F1; font-weight: 700; }
+.pv-roles .pv-reset { border-style: dashed; color: #b8cbc8; }

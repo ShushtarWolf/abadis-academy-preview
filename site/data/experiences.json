@@ -1,0 +1,109 @@
+{
+  "types": [
+    {
+      "id": "article",
+      "title": "مقاله دانش مدیریت"
+    },
+    {
+      "id": "experience",
+      "title": "تجربه عملی آبادیس"
+    }
+  ],
+  "fields": [
+    {
+      "id": "finance",
+      "title": "مالی"
+    },
+    {
+      "id": "sales",
+      "title": "فروش"
+    },
+    {
+      "id": "marketing",
+      "title": "بازاریابی (مارکتینگ)"
+    },
+    {
+      "id": "advertising",
+      "title": "تبلیغات"
+    },
+    {
+      "id": "ai-bi",
+      "title": "هوش مصنوعی و هوش تجاری (AI و BI)"
+    },
+    {
+      "id": "legal",
+      "title": "تکالیف قانونی"
+    },
+    {
+      "id": "production",
+      "title": "تولید"
+    },
+    {
+      "id": "commerce",
+      "title": "بازرگانی"
+    }
+  ],
+  "items": [
+    {
+      "id": "trade-law-summary",
+      "title": "خلاصه قانون تجارت آبادیس",
+      "type": "article",
+      "field": "legal",
+      "tags": [
+        "قانون تجارت",
+        "شرکت‌داری"
+      ],
+      "summary": "راهنمایی کاربردی از مهم‌ترین مقررات قانون تجارت ایران برای شفافیت، انطباق حقوقی و نظم سازمانی؛ از الزامات تأسیس شرکت سهامی و مسئولیت محدود تا مجامع عمومی، وظایف هیئت‌مدیره و بازرس، تغییر سرمایه و انحلال.",
+      "author": "واحد حقوقی شرکت دانش‌بنیان مخازن طبی آبادیس",
+      "pdf": "trade-law-summary.pdf",
+      "placeholder": false,
+      "summaryApproved": false
+    },
+    {
+      "id": "social-security-audit",
+      "title": "دستورالعمل حسابرسی بیمه تأمین اجتماعی",
+      "type": "experience",
+      "field": "finance",
+      "tags": [
+        "بیمه",
+        "حسابرسی",
+        "تأمین اجتماعی"
+      ],
+      "summary": "نکات کلیدی آبادیس برای آمادگی در حسابرسی بیمه تأمین اجتماعی: این حسابرسی همه هزینه‌ها، قراردادها و دفاتر قانونی را دربر می‌گیرد و رعایت چند نکته ساده، ریسک جرایم بیمه‌ای را کم می‌کند.",
+      "author": "واحد مالی شرکت دانش‌بنیان مخازن طبی آبادیس",
+      "pdf": "social-security-audit.pdf",
+      "placeholder": false,
+      "summaryApproved": false
+    },
+    {
+      "id": "business-kpis",
+      "title": "شاخص‌های موردنیاز کسب‌وکار",
+      "type": "article",
+      "field": "ai-bi",
+      "tags": [
+        "BI",
+        "شاخص عملکرد"
+      ],
+      "summary": "محتوای نمونه: این مطلب هنوز آماده نشده است. متن نهایی دربارهٔ انتخاب شاخص‌های کلیدی عملکرد و داشبورد مدیریتی جایگزین می‌شود.",
+      "author": "—",
+      "pdf": "business-kpis.pdf",
+      "placeholder": true,
+      "summaryApproved": false
+    },
+    {
+      "id": "online-cost-price",
+      "title": "بهای تمام‌شده آنلاین",
+      "type": "experience",
+      "field": "finance",
+      "tags": [
+        "حسابداری صنعتی",
+        "بهای تمام‌شده"
+      ],
+      "summary": "محتوای نمونه: تجربهٔ آبادیس در محاسبهٔ برخط بهای تمام‌شده محصولات. متن نهایی پس از آماده‌شدن جایگزین می‌شود.",
+      "author": "—",
+      "pdf": "online-cost-price.pdf",
+      "placeholder": true,
+      "summaryApproved": false
+    }
+  ]
+}
