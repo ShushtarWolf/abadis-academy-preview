@@ -1,0 +1,119 @@
+{
+ "source": "فایل اکسل سمت‌های شغلی (منابع انسانی، آذر ۱۴۰۵)",
+ "units": [
+  {
+   "id": "sales",
+   "title": "فروش",
+   "color": "#0E7C66",
+   "tint": "#E3F4EE"
+  },
+  {
+   "id": "commerce",
+   "title": "بازرگانی",
+   "color": "#A8641A",
+   "tint": "#FBF0E2"
+  },
+  {
+   "id": "finance",
+   "title": "مالی",
+   "color": "#3F4C9A",
+   "tint": "#ECEEF8"
+  }
+ ],
+ "sections": [
+  {
+   "id": "video",
+   "title": "ویدئو آموزشی"
+  },
+  {
+   "id": "instruction",
+   "title": "دستورالعمل"
+  },
+  {
+   "id": "procedure",
+   "title": "روش اجرایی"
+  },
+  {
+   "id": "checklist",
+   "title": "چک لیست"
+  }
+ ],
+ "roles": [
+  {
+   "id": "sales-operations-expert",
+   "title": "کارشناس عملیات فروش",
+   "unit": "sales",
+   "icon": "sales",
+   "items": {
+    "video": {
+     "state": "ready",
+     "title": "کارشناس عملیات فروش",
+     "status": "موجود — فایل ویدئو هنوز بارگذاری نشده است"
+    },
+    "instruction": {
+     "state": "ready",
+     "title": "کارشناس عملیات فروش",
+     "status": "آماده بارگذاری"
+    },
+    "procedure": {
+     "state": "ready",
+     "title": "روش اجرایی فروش",
+     "status": "آماده بارگذاری"
+    },
+    "checklist": {
+     "state": "none",
+     "status": "برای این سمت شغلی چک لیستی در نظر گرفته نشده است"
+    }
+   }
+  },
+  {
+   "id": "senior-supply-commerce-expert",
+   "title": "کارشناس ارشد تامین و بازرگانی",
+   "unit": "commerce",
+   "icon": "commerce",
+   "items": {
+    "video": {
+     "state": "coming",
+     "status": "دارد، ارسال می‌شود"
+    },
+    "instruction": {
+     "state": "none",
+     "status": "برای این سمت شغلی دستورالعملی در نظر گرفته نشده است"
+    },
+    "procedure": {
+     "state": "ready",
+     "title": "روش اجرایی خرید و تامین کنندگان",
+     "status": "آماده بارگذاری"
+    },
+    "checklist": {
+     "state": "none",
+     "status": "برای این سمت شغلی چک لیستی در نظر گرفته نشده است"
+    }
+   }
+  },
+  {
+   "id": "accounting-expert",
+   "title": "کارشناس حسابداری",
+   "unit": "finance",
+   "icon": "finance",
+   "items": {
+    "video": {
+     "state": "coming",
+     "status": "دارد، ارسال می‌شود"
+    },
+    "instruction": {
+     "state": "pending",
+     "status": "ثبت نشده — در انتظار دریافت فایل"
+    },
+    "procedure": {
+     "state": "pending",
+     "status": "ثبت نشده — در انتظار دریافت فایل"
+    },
+    "checklist": {
+     "state": "none",
+     "status": "برای این سمت شغلی چک لیستی در نظر گرفته نشده است"
+    }
+   }
+  }
+ ]
+}

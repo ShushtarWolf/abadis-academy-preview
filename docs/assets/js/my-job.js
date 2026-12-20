@@ -1,19 +1,25 @@
 (function () {
-  var out = document.getElementById('out');
+  var out = document.getElementById('out'), um = document.getElementById('units'), E = AA.esc;
   AA.me().then(function (u) {
     if (!u) { location.replace(AA.loginUrl()); return; }
-    AA.api('/abadis-academy-preview/api/guides').then(function (r) {
-      if (!r.ok) { out.innerHTML = '<p class="notice err">' + AA.esc(r.data.error || 'خطا') + '</p>'; return; }
-      var g = r.data.guides;
-      if (!g.length) {
-        out.innerHTML = '<p class="notice info">برای حساب شما (' + AA.esc(AA.roleLabel(u)) + ') راهنمای شغلی تعریف نشده است. اگر همکار آبادیس هستید، با منابع انسانی هماهنگ کنید تا شغل شما به حسابتان اختصاص یابد.</p>';
-        return;
+    JG.load().then(function (d) {
+      um.innerHTML = '<button type="button" data-f="all" aria-pressed="true">همه واحدها</button>' + d.units.map(function (x) {
+        return '<button type="button" data-f="' + x.id + '" aria-pressed="false" ' + JG.vars(x) + '><span class="dot"></span>' + E(x.title) + '</button>';
+      }).join('');
+      out.innerHTML = '<div class="jg-layout">' + JG.side(d) + '<div class="jg-main"><div class="jg-grid">' + d.roles.map(function (r) {
+        var x = JG.unit(d, r.unit);
+        return '<a class="jg-card" data-unit="' + r.unit + '" ' + JG.vars(x) + ' href="/abadis-academy-preview/my-job/guide/?id=' + encodeURIComponent(r.id) + '">' +
+          '<span class="jg-icon">' + JG.icon(r.icon, 30) + '</span><h3>' + E(r.title) + '</h3><span class="jg-badge">واحد ' + E(x.title) + '</span><span class="go">مشاهدهٔ راهنما ←</span></a>';
+      }).join('') + '</div><p class="meta" id="cnt"></p></div></div>';
+      var cnt = document.getElementById('cnt');
+      function f(k) {
+        um.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === k ? 'true' : 'false'); });
+        var n = 0;
+        out.querySelectorAll('[data-unit]').forEach(function (c) { var on = k === 'all' || c.getAttribute('data-unit') === k; c.classList.toggle('hidden', !on); if (on && c.classList.contains('jg-card')) n++; });
+        cnt.textContent = n + ' سمت شغلی';
       }
-      if (g.length === 1 && u.role === 'employee') { location.replace('/abadis-academy-preview/my-job/guide/?id=' + encodeURIComponent(g[0].id)); return; }
-      out.innerHTML = '<p>شغل‌هایی که به حساب شما اختصاص داده شده:</p><div class="grid g3">' + g.map(function (x) {
-        return '<a class="card" href="/abadis-academy-preview/my-job/guide/?id=' + encodeURIComponent(x.id) + '"><h3>' + AA.esc(x.title) + '</h3>' +
-          (x.placeholder ? '<span class="badge ph">محتوای نمونه</span>' : '') + '<span class="go">مشاهدهٔ راهنما ←</span></a>';
-      }).join('') + '</div>';
+      um.addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { f(b.getAttribute('data-f')); history.replaceState(null, '', b.getAttribute('data-f') === 'all' ? location.pathname : '#' + b.getAttribute('data-f')); } });
+      var h = location.hash.slice(1); f(d.units.some(function (x) { return x.id === h; }) ? h : 'all');
     });
   });
 })();
