@@ -28,7 +28,7 @@
     v.setAttribute('tabindex', '-1'); v.setAttribute('aria-hidden', 'true');
     v.poster = img.currentSrc || img.src;
     var s = document.createElement('source');
-    s.src = base + 'assets/img/hero/' + name + '.mp4';
+    s.src = base + 'assets/img/hero/' + name + '.mp4?v=7';
     s.type = 'video/mp4';
     v.appendChild(s);
     v.addEventListener('playing', function () { v.classList.add('is-playing'); hero.classList.add('has-video'); });
