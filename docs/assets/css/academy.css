@@ -226,3 +226,91 @@ button.tag:hover { border-color: var(--brand); color: var(--brand); }
 
 .jg-hero .eyebrow{background:rgba(255,255,255,.14);color:#fff}
 .jg-side li a{flex-wrap:nowrap}.jg-side li a small{white-space:nowrap}
+
+
+/* ===== Abadis-style photo heroes with abadis-med.com motion (added 29 Azar 1405 / 20 Dec 2026) =====
+   Motion matched to abadis-med.com:
+   - inner-page heroes (export, contact, articles, careers): muted looping background video behind a petrol scrim
+     -> here a muted looping H.264 clip made from each hero photo, with the photo as poster/fallback
+   - home fingerprint hero: staggered entrance ".fp-rise" (opacity 0 + translateY(14px), .9s cubic-bezier(.2,.7,.2,1))
+   - About/impact slogan rotator: short lines cycle every 1.5s
+   Only transform/opacity are animated (GPU-composited). prefers-reduced-motion: reduce stops everything. */
+.ab-hero{position:relative;min-height:495px;display:grid;align-items:end;overflow:hidden;background:#093d3a;color:#fff;isolation:isolate}
+.ab-hero.ab-hero--short{min-height:395px;padding:0}
+.ab-hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.ab-hero-bg,.ab-hero-video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center center;display:block}
+.ab-hero-video{opacity:0;transition:opacity .6s ease}
+.ab-hero-video.is-playing{opacity:1}
+.ab-hero--hr .ab-hero-bg,.ab-hero--hr .ab-hero-video{object-position:15% 22%}
+.ab-hero--exp .ab-hero-bg,.ab-hero--exp .ab-hero-video{object-position:28% 55%}
+/* slow push-in on the photo (used until the clip plays, and for good when video cannot play) */
+.ab-hero-bg{transform:scale(1.02);animation:ab-ken 26s ease-in-out infinite alternate;will-change:transform}
+.ab-hero.has-video .ab-hero-bg{animation:none}
+@keyframes ab-ken{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,-.8%,0)}}
+.ab-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(270deg,rgba(7,46,44,.92) 0%,rgba(11,66,63,.76) 44%,rgba(11,66,63,.28) 76%,rgba(7,46,44,.14) 100%),
+  linear-gradient(180deg,rgba(6,36,34,.34) 0%,rgba(6,36,34,.08) 42%,rgba(6,36,34,.64) 100%)}
+.ab-hero--hr::after{background:
+  linear-gradient(270deg,rgba(7,46,44,.92) 0%,rgba(11,66,63,.74) 38%,rgba(11,66,63,.22) 66%,rgba(7,46,44,.08) 100%),
+  linear-gradient(180deg,rgba(6,36,34,.24) 0%,rgba(6,36,34,.04) 48%,rgba(6,36,34,.62) 100%)}
+.ab-hero-inner{position:relative;width:100%;max-width:var(--wrap);margin:0 auto;padding:56px 18px 46px}
+.ab-hero--short .ab-hero-inner{padding:44px 18px 38px}
+.ab-hero-copy{max-width:600px}
+.ab-hero--hr .ab-hero-copy{max-width:560px}
+.ab-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.24);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:5px 14px;font-size:.85rem;font-weight:700;margin-bottom:14px}
+.ab-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#9ee8df;flex:0 0 auto}
+.ab-hero h1{font-size:clamp(1.85rem,4.1vw,3.05rem);font-weight:900;line-height:1.3;color:#fff;margin:0 0 12px;text-shadow:0 2px 18px rgba(4,24,23,.28)}
+.ab-hero.ab-hero--short h1{font-size:clamp(1.75rem,3.6vw,2.65rem)}
+.ab-hero h1 em{font-style:normal;color:#9ee8df}
+.ab-hero .ab-lead{font-size:clamp(.98rem,1.5vw,1.12rem);color:rgba(255,255,255,.9);line-height:1.85;margin:0 0 22px;max-width:40rem}
+.ab-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ab-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:12px;font:inherit;font-weight:700;font-size:.96rem;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.ab-btn-primary{background:#fff;color:#0F625E;border:2px solid #fff;box-shadow:0 6px 20px rgba(4,28,27,.22)}
+.ab-btn-primary:hover{background:#E9F4F1;border-color:#E9F4F1}
+.ab-btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ab-btn-ghost:hover{background:rgba(255,255,255,.22)}
+.ab-btn svg{transition:transform .25s}
+html[dir="rtl"] .ab-btn-primary:hover svg{transform:translateX(-5px)}
+.ab-slogan{margin-top:24px;font-size:.88rem;color:rgba(255,255,255,.82);border-inline-start:3px solid #9ee8df;padding-inline-start:12px;max-width:34rem}
+.ab-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ab-meta span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;border-radius:999px;padding:4px 13px;font-size:.82rem;font-weight:700}
+
+/* HR chooser inside the hero */
+.ab-hero .chooser.ab-chooser{margin:4px 0 0;max-width:520px}
+.ab-hero .chooser.ab-chooser button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ab-hero .chooser.ab-chooser button[aria-selected="true"]{background:#fff;color:#0F625E;border-color:#fff}
+
+/* staggered entrance — same curve/offset as abadis-med.com .fp-rise */
+.ab-rise{animation:ab-rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes ab-rise{from{opacity:0;transform:translateY(14px)}}
+
+/* slogan rotator — same behaviour as abadis-med.com slogan-options.js (cycle every 1.5s) */
+.ab-rot{display:inline-grid;vertical-align:bottom}
+.ab-rot .ab-rot-line{grid-area:1/1;opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s ease;white-space:nowrap}
+.ab-rot .ab-rot-line.is-on{opacity:1;transform:none;color:#9ee8df}
+.ab-rot.ab-rot-static{display:inline}
+.ab-rot.ab-rot-static .ab-rot-line{opacity:1;transform:none;white-space:normal}
+.ab-rot.ab-rot-static .ab-rot-line+.ab-rot-line::before{content:" · ";color:rgba(255,255,255,.7)}
+
+@media (max-width:760px){
+  .ab-hero{min-height:410px}
+  .ab-hero.ab-hero--short{min-height:335px}
+  .ab-hero::after,.ab-hero--hr::after{background:linear-gradient(180deg,rgba(7,46,44,.34) 0%,rgba(7,46,44,.64) 42%,rgba(6,36,34,.92) 100%)}
+  .ab-hero--hr .ab-hero-bg,.ab-hero--hr .ab-hero-video{object-position:36% 10%}
+  .ab-hero-inner,.ab-hero--short .ab-hero-inner{padding:96px 16px 28px}
+  .ab-hero--hr .ab-hero-inner{padding-top:175px}
+  .ab-hero--hr::after{background:linear-gradient(180deg,rgba(7,46,44,.18) 0%,rgba(7,46,44,.32) 32%,rgba(7,46,44,.82) 56%,rgba(6,36,34,.95) 100%)}
+  .ab-hero h1{font-size:1.75rem}
+  .ab-hero.ab-hero--short h1{font-size:1.65rem}
+  .ab-hero .ab-lead{font-size:.95rem;margin-bottom:16px}
+  .ab-btn{min-height:44px;padding:8px 16px;font-size:.92rem}
+  .ab-slogan{margin-top:16px;font-size:.84rem}
+  .ab-meta{margin-top:14px}
+  .ab-rot .ab-rot-line{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  .ab-hero *,.ab-hero *::before,.ab-hero *::after{animation:none!important;transition:none!important}
+  .ab-hero-bg{transform:none}
+}
