@@ -241,7 +241,7 @@ button.tag:hover { border-color: var(--brand); color: var(--brand); }
 .ab-hero-bg,.ab-hero-video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center center;display:block}
 .ab-hero-video{opacity:0;transition:opacity .6s ease}
 .ab-hero-video.is-playing{opacity:1}
-.ab-hero--hr .ab-hero-bg,.ab-hero--hr .ab-hero-video{object-position:40% 50%}
+.ab-hero--hr .ab-hero-bg,.ab-hero--hr .ab-hero-video{object-position:20% 50%}
 .ab-hero--exp .ab-hero-bg,.ab-hero--exp .ab-hero-video{object-position:28% 55%}
 /* slow push-in on the photo (used until the clip plays, and for good when video cannot play) */
 .ab-hero-bg{transform:scale(1.02);animation:ab-ken 26s ease-in-out infinite alternate;will-change:transform}
@@ -298,7 +298,7 @@ html[dir="rtl"] .ab-btn-primary:hover svg{transform:translateX(-5px)}
   .ab-hero{min-height:410px}
   .ab-hero.ab-hero--short{min-height:335px}
   .ab-hero::after,.ab-hero--hr::after{background:linear-gradient(180deg,rgba(7,46,44,.34) 0%,rgba(7,46,44,.64) 42%,rgba(6,36,34,.92) 100%)}
-  .ab-hero--hr .ab-hero-bg,.ab-hero--hr .ab-hero-video{object-position:35% 50%}
+  .ab-hero--hr .ab-hero-bg,.ab-hero--hr .ab-hero-video{object-position:22% 50%}
   .ab-hero-inner,.ab-hero--short .ab-hero-inner{padding:96px 16px 28px}
   .ab-hero--hr .ab-hero-inner{padding-top:175px}
   .ab-hero--hr::after{background:linear-gradient(180deg,rgba(7,46,44,.18) 0%,rgba(7,46,44,.32) 32%,rgba(7,46,44,.82) 56%,rgba(6,36,34,.95) 100%)}
