@@ -1,5 +1,16 @@
 (function () {
   var out = document.getElementById('out'), um = document.getElementById('units'), E = AA.esc;
+  var FA = function (s) { return String(s).replace(/[0-9]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'[+c]; }); };
+  // Real content counts per role (videos / documents received), from job-guide.json.
+  function summary(d, r) {
+    var parts = d.sections.map(function (s) {
+      var it = r.items[s.id], n = (it.files || []).length;
+      if (!n) return '';
+      var t = s.id === 'video' ? FA(n) + ' ویدئو' + (it.totalDuration ? ' · ' + FA(it.totalDuration) : '') : E(s.title) + (n > 1 ? ' (' + FA(n) + ')' : '');
+      return '<span>' + t + '</span>';
+    }).filter(Boolean);
+    return parts.length ? '<span class="jg-sum">' + parts.join('') + '</span>' : '';
+  }
   AA.me().then(function (u) {
     if (!u) { location.replace(AA.loginUrl()); return; }
     JG.load().then(function (d) {
@@ -9,7 +20,7 @@
       out.innerHTML = '<div class="jg-layout">' + JG.side(d) + '<div class="jg-main"><div class="jg-grid">' + d.roles.map(function (r) {
         var x = JG.unit(d, r.unit);
         return '<a class="jg-card" data-unit="' + r.unit + '" ' + JG.vars(x) + ' href="/abadis-academy-preview/my-job/guide/?id=' + encodeURIComponent(r.id) + '">' +
-          '<span class="jg-icon">' + JG.icon(r.icon, 30) + '</span><h3>' + E(r.title) + '</h3><span class="jg-badge">واحد ' + E(x.title) + '</span><span class="go">مشاهدهٔ راهنما ←</span></a>';
+          '<span class="jg-icon">' + JG.icon(r.icon, 30) + '</span><h3>' + E(r.title) + '</h3><span class="jg-badge">واحد ' + E(x.title) + '</span>' + summary(d, r) + '<span class="go">مشاهدهٔ راهنما ←</span></a>';
       }).join('') + '</div><p class="meta" id="cnt"></p></div></div>';
       var cnt = document.getElementById('cnt');
       function f(k) {
